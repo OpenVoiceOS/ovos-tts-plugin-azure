@@ -12,7 +12,7 @@ This [OpenVoiceOS](https://github.com/OpenVoiceOS) text-to-speech plugin synthes
 
 You need these items:
 
-- A Microsoft Azure subscription with a [Speech resource](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-text-to-speech). The "Prerequisites" section of that page tells you how to create one. Azure sets its price and its quota.
+- A Microsoft Azure subscription with a [Speech resource](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-text-to-speech?pivots=programming-language-rest). The "Prerequisites" section of that page tells you how to create one. Azure sets its price and its quota.
 - The key and the region of that resource.
 - An internet connection. The plugin sends the text that it synthesizes to Azure.
 
