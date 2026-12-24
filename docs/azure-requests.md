@@ -34,11 +34,11 @@ The plugin does not check the reply to the token request. This has two effects:
 
 | Condition | Result |
 | :--- | :--- |
-| No network connection when OpenVoiceOS loads the plugin | The plugin does not load. |
+| No network connection when OpenVoiceOS starts | The plugin does not load. OpenVoiceOS does not speak, and `ovos-audio` does not use the fallback engine. Restore the connection, then restart OpenVoiceOS. |
 | The speech request gets a status other than 200 | The log shows `Status code: <code> Error. Reason: <reason>`. `get_tts` returns `None`. |
 | No network connection during a synthesis | `get_tts` raises a `requests` exception. |
 
-When OpenVoiceOS speaks and `get_tts` returns `None`, the synthesis raises an error. After an error or an exception, `ovos-audio` uses the engine in `tts.fallback_module`. The default value is empty, which gives no fallback.
+When OpenVoiceOS speaks and `get_tts` returns `None`, the synthesis raises an error. After a failed synthesis, `ovos-audio` uses the engine in `tts.fallback_module`. The default value is empty, which gives no fallback.
 
 The plugin sets no timeout on its requests.
 

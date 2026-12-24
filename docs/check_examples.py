@@ -108,8 +108,12 @@ for node in ast.walk(example):
     if isinstance(node, ast.ImportFrom):
         same("example import", (node.module, [a.name for a in node.names]),
              ("ovos_tts_plugin_azure", [plugin.name]))
-    if isinstance(node, ast.Call) and ast.unparse(node.func) == "tts.get_tts":
-        same("get_tts arguments", len(node.args), len(methods["get_tts"].args.args) - 1)
+    if isinstance(node, ast.Call):
+        called = ast.unparse(node.func)
+        same("example call unknown to the source",
+             None if called in (plugin.name, "tts.get_tts") else called, None)
+        if called == "tts.get_tts":
+            same("get_tts arguments", len(node.args), len(methods["get_tts"].args.args) - 1)
     if isinstance(node, ast.Dict):
         same("example keys unknown to the source",
              {k.value for k in node.keys} - set(keys), set())
