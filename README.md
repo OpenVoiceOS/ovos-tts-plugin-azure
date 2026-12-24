@@ -22,7 +22,7 @@ You need these items:
 uv pip install --prerelease=allow ovos-tts-plugin-azure
 ```
 
-Every release of this package on PyPI is a prerelease, so the command needs `--prerelease=allow`. Run it in the environment that runs OpenVoiceOS. Then restart OpenVoiceOS.
+Every release of this package on PyPI is a prerelease. The option `--prerelease=allow` lets uv install prereleases of the package and of its dependencies. Run the command in the environment that runs OpenVoiceOS. Then restart OpenVoiceOS.
 
 The package requires `ovos-plugin-manager>=2.1.0,<3.0.0`. It cannot share an environment with version 3 of `ovos-plugin-manager`.
 

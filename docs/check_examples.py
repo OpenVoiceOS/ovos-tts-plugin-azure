@@ -106,12 +106,15 @@ same("key table", rows, {k: "none" if v is None else v for k, v in keys.items()}
 example = ast.parse(blocks("README.md", "python")[0])
 for node in ast.walk(example):
     if isinstance(node, ast.ImportFrom):
-        same("example import", [a.name for a in node.names], [plugin.name])
+        same("example import", (node.module, [a.name for a in node.names]),
+             ("ovos_tts_plugin_azure", [plugin.name]))
     if isinstance(node, ast.Call) and ast.unparse(node.func) == "tts.get_tts":
         same("get_tts arguments", len(node.args), len(methods["get_tts"].args.args) - 1)
     if isinstance(node, ast.Dict):
         same("example keys unknown to the source",
              {k.value for k in node.keys} - set(keys), set())
+        passed = {k.value: v.value for k, v in zip(node.keys, node.values)}
+        same("example region", passed.get("region", keys["region"]), keys["region"])
 
 # voices page
 values = {r[0]: r[1].strip("`") for r in table("docs/voices.md", "Value")}
