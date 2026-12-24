@@ -12,7 +12,7 @@ This page tells you how to select the voice, what audio the plugin makes and how
 
 ## Select a voice
 
-Set the `voice` key in the `ovos-tts-plugin-azure` block of `mycroft.conf`. The default is `en-US-JennyNeural`. The [Azure list of voices](https://docs.microsoft.com/en-us/azure/cognitive-services/speech-service/language-support#text-to-speech) gives the voice names.
+Set the `voice` key in the `ovos-tts-plugin-azure` block of `mycroft.conf`. The default is `en-US-JennyNeural`. The [Azure list of voices](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts#text-to-speech-voices) gives the voice names.
 
 ## Language
 
